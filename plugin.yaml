@@ -1,0 +1,15 @@
+name: session-burst-router
+version: 1.0.0
+description: 手机端多话题会话隔离 - 基于时间窗口和词重叠的智能路由
+author: 方捷 / Remy科技
+hooks:
+  pre_gateway_dispatch: session_burst_router.handler
+platforms: [weixin, feishu]
+config:
+  burst_merge_window: 3  # 短消息聚合窗口（秒）
+  soft_gap_min: 120      # 软间隔最小值（秒）= 2分钟
+  soft_gap_max: 600      # 软间隔最大值（秒）= 10分钟
+  hard_gap: 600          # 硬间隔（秒）= 10分钟
+  overlap_threshold: 0.20  # 词重叠阈值（中文场景）
+  max_sessions_per_user: 12  # 每用户最大 session 数
+  enable_jieba: true     # 启用 jieba 中文分词
